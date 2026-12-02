@@ -1,0 +1,15 @@
+name: Test Scheduler
+
+on:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.25.14'
+      - run: go test ./...
+      - run: make build.amd64 && ./bin/kube-scheduler --version
